@@ -36,7 +36,7 @@ def handle_client(conn, addr):
 
             with services_lock:
                 services[name] = (ip, port)
-
+            print(f"Serviço {name} registrado no endereço {ip}:{port}")
             send_line(conn, "OK")
 
         elif command == "RESOLVE":
@@ -50,11 +50,13 @@ def handle_client(conn, addr):
                 result = services.get(name)
 
             if result is None:
+                print(f"Serviço {name} não encontrado")
                 send_line(conn, "ERR NOT_FOUND")
                 return
 
             ip, port = result
             send_line(conn, f"OK {ip} {port}")
+            print(f"Enviando consulta ao serviço {name} com endereço {ip}:{port}")
 
         else:
             send_line(conn, "ERR FORMATO_INVALIDO")

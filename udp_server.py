@@ -7,6 +7,7 @@ from utils import register_service
 
 def handle_request(server_sock, data: bytes, addr):
     msg = data.decode("utf-8").rstrip("\r\n")
+    print(f"Mensagem recebida: {msg}")
     result = analyze_text(msg)
     server_sock.sendto(result.encode("utf-8"), addr)
 

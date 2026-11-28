@@ -8,6 +8,7 @@ from utils import recv_line, register_service, send_line
 def handle_client(conn, addr):
     with conn:
         msg = recv_line(conn)
+        print(f"Mensagem recebida: {msg}")
         result = analyze_text(msg)
         send_line(conn, result)
 
